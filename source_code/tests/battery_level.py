@@ -19,7 +19,7 @@ print("Lendo o canal A0 do ADS1115 (Pressione Ctrl+C para sair)...")
 
 while True:
     #print(f"Valor Bruto: {chan.value} | Tensão: {chan.voltage:.5f} V")
-    battery_level = 5.81*chan.voltage
+    battery_level = 5.745*chan.voltage
     print(f"Battery level: {battery_level:.2f}V")
     if (battery_level <= 12.7 and battery_level >= 10.8):
         print("Bateria em bom estado!")

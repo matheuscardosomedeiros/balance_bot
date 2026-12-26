@@ -5,8 +5,16 @@ import time
 # Configurações do motor
 # -------------------------
 
-STEP = 23
-DIR = 24
+# PINOS MOTOR DIREITA
+
+STEP_DIREITA = 23
+DIR_DIREITA = 24
+
+# PINOS MOTOR ESQUERDA
+
+STEP_ESQUERDA = 17
+DIR_ESQUERDA = 27
+
 ENABLE = 22
 
 VELOCIDADE_INICIAL = 100    # passos/s
@@ -30,12 +38,17 @@ if not pi.connected:
 
 # Configura GPIOs
 
-pi.set_mode(STEP, pigpio.OUTPUT)
-pi.set_mode(DIR, pigpio.OUTPUT)
+pi.set_mode(STEP_DIREITA, pigpio.OUTPUT)
+pi.set_mode(DIR_DIREITA, pigpio.OUTPUT)
+pi.set_mode(ENABLE, pigpio.OUTPUT)
+
+pi.set_mode(STEP_ESQUERDA, pigpio.OUTPUT)
+pi.set_mode(DIR_ESQUERDA, pigpio.OUTPUT)
 pi.set_mode(ENABLE, pigpio.OUTPUT)
 
 # Define direção
-pi.write(DIR, 1)
+pi.write(DIR_DIREITA, 1)
+pi.write(DIR_ESQUERDA, 1)
 pi.write(ENABLE,0)
 
 # -------------------------
@@ -48,11 +61,13 @@ def set_speed(freq):
     freq = frequência dos pulsos STEP (passos/s)
     """
 
-    pi.set_PWM_frequency(STEP, freq)
+    pi.set_PWM_frequency(STEP_DIREITA, freq)
+    pi.set_PWM_frequency(STEP_ESQUERDA, freq)
 
     # Duty cycle de 50%
     # 0-255 no pigpio
-    pi.set_PWM_dutycycle(STEP, 128)
+    pi.set_PWM_dutycycle(STEP_DIREITA, 128)
+    pi.set_PWM_dutycycle(STEP_ESQUERDA, 128)
 
 
 
@@ -61,7 +76,8 @@ def parar_motor():
     Desliga os pulsos STEP
     """
 
-    pi.set_PWM_dutycycle(STEP, 0)
+    pi.set_PWM_dutycycle(STEP_DIREITA, 0)
+    pi.set_PWM_dutycycle(STEP_ESQUERDA, 0)
 
 
 
@@ -80,7 +96,8 @@ def desacelerar(inicio, fim):
     """
     Rampa de desaceleração
     """
-    pi.write(DIR, 0)
+    pi.write(DIR_DIREITA, 0)
+    pi.write(DIR_ESQUERDA, 0)
     for freq in range(inicio, fim - 1, -PASSO_ACELERACAO):
         set_speed(freq)
         time.sleep(TEMPO_RAMPA)
